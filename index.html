@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>29×29 拼豆圖紙產生器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>29×29 拼豆圖紙產生器</h1>
+    <p>上傳圖片 → 自選色票與降噪 → 下載可直接拼的 29×29 圖紙與用量表</p>
+  </header>
+
+  <main class="container">
+    <!-- 左側：控制面板 -->
+    <section class="panel controls">
+      <div class="card">
+        <h2>1. 上傳圖片</h2>
+        <label class="upload-btn">
+          選擇圖片檔案
+          <input type="file" id="imageInput" accept="image/*" />
+        </label>
+        <div class="sub-controls">
+          <label>
+            裁切方式：
+            <select id="fitMode">
+              <option value="cover" selected>置中裁切填滿 (1:1)</option>
+              <option value="contain">完整保留並留白</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. 畫質與簡化調整</h2>
+        <div class="slider-group">
+          <label>最大使用色數：<strong id="maxColorsVal">15</strong> 色</label>
+          <input type="range" id="maxColors" min="2" max="24" value="15" />
+          <small>從已勾選的顏色中，最多挑出幾種來畫這張圖</small>
+        </div>
+
+        <div class="slider-group">
+          <label>平滑降噪強度：<strong id="smoothVal">1</strong></label>
+          <input type="range" id="smoothLevel" min="0" max="3" value="1" />
+          <small>數值越高，色塊越集中、雜訊越少</small>
+        </div>
+
+        <div class="slider-group">
+          <label>對比度：<strong id="contrastVal">10</strong>%</label>
+          <input type="range" id="contrast" min="-30" max="50" value="10" />
+        </div>
+
+        <div class="slider-group">
+          <label>亮度：<strong id="brightnessVal">0</strong>%</label>
+          <input type="range" id="brightness" min="-30" max="30" value="0" />
+        </div>
+
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="despeckle" checked /> 自動清除單格孤立雜點</label>
+          <label><input type="checkbox" id="showCodes" checked /> 格子內顯示色號</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="palette-header">
+          <h2>3. 勾選可用拼豆顏色</h2>
+          <span class="badge">已選 <strong id="selectedCount">0</strong> 色</span>
+        </div>
+        <div class="palette-actions">
+          <button type="button" id="btnSelectAll">全選</button>
+          <button type="button" id="btnSelectBasic">常用 15 色</button>
+          <button type="button" id="btnClearAll">全部取消</button>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+    </section>
+
+    <!-- 右側：預覽與統計 -->
+    <section class="panel preview-area">
+      <div class="card preview-card">
+        <div class="preview-header">
+          <h2>29×29 圖紙預覽</h2>
+          <button type="button" id="downloadBtn" class="primary-btn" disabled>下載完整圖紙 (PNG)</button>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="previewCanvas" width="696" height="696"></canvas>
+          <div id="emptyHint" class="empty-hint">請先在左側上傳一張圖片</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stats-header">
+          <h2>所需拼豆色號統計</h2>
+          <span id="totalBeads" class="badge">總計：0 顆</span>
+        </div>
+        <div id="usageList" class="usage-list">
+          <p class="muted">尚未生成圖紙</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
